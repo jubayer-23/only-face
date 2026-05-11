@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Only Face</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="hero-copy">
+                <h1>Only Face</h1>
+                <p>Secure anonymous commenting with face login and account registration.</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="auth-panel">
+                <div class="tabs">
+                    <button id="login-tab" class="tab active">Login</button>
+                    <button id="register-tab" class="tab">Register</button>
+                </div>
+
+                <section id="auth-section">
+                    <div id="auth-message" class="auth-message hidden"></div>
+
+                    <form id="login-form" class="auth-form">
+                        <h2>Sign In</h2>
+                        <p>Authenticate using your face to access the comment feed.</p>
+                        <button type="button" id="face-login-btn" class="primary-btn">Login with Face Recognition</button>
+                    </form>
+
+                    <form id="register-form" class="auth-form hidden">
+                        <h2>Create Account</h2>
+                        <p>Register with face recognition. You can add an optional display name.</p>
+                        <div class="field">
+                            <label for="register-name">Display Name</label>
+                            <input type="text" id="register-name" placeholder="Optional display name">
+                        </div>
+                        <button type="button" id="face-register-btn" class="primary-btn">Register with Face Recognition</button>
+                    </form>
+                </section>
+            </div>
+
+            <section id="comment-section" class="hidden">
+                <div class="comment-header">
+                    <div>
+                        <h2>Anonymous Feed</h2>
+                        <p>Post safely without revealing your identity.</p>
+                    </div>
+                    <button id="logout-btn" class="secondary-btn">Logout</button>
+                </div>
+
+                <form id="comment-form" class="comment-form">
+                    <textarea id="comment-input" placeholder="Write your comment..." required></textarea>
+                    <button type="submit" class="primary-btn">Post Comment</button>
+                </form>
+
+                <div id="comments-list">
+                    <h3>Recent Comments</h3>
+                    <div id="comments-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+   
+    <div id="face-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Face Recognition</h3>
+                <button type="button" id="modal-close" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <video id="video" class="face-video" autoplay muted playsinline></video>
+                <canvas id="canvas" class="face-canvas hidden"></canvas>
+                <div id="face-status" class="face-status">Loading camera...</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="capture-face-btn" class="primary-btn">Capture Face</button>
+                <button type="button" id="modal-cancel-btn" class="secondary-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="face-recognition.js"></script>
+    <script src="comments.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
